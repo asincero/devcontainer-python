@@ -1,0 +1,27 @@
+{
+    "name": "devcontainer-python",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "customizations": {
+        "vscode": {
+            "settings": {
+                "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
+                "python.analysis.typeCheckingMode": "basic",
+                "editor.formatOnSave": true,
+                "python.formatting.provider": "black",
+                "editor.codeActionsOnSave": {
+                    "source.organizeImports": "explicit"
+                }
+            },
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.isort",
+                "ms-python.black-formatter"
+            ]
+        }
+    },
+    "postCreateCommand": "if [ ! -d .venv ]; then python3 -m venv .venv; fi && . .venv/bin/activate && pip install --upgrade pip && pip install black isort && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi",
+    "remoteUser": "tech"
+}
